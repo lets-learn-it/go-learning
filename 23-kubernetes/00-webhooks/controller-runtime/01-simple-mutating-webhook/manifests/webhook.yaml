@@ -1,0 +1,50 @@
+apiVersion: admissionregistration.k8s.io/v1
+kind: MutatingWebhookConfiguration
+metadata:
+ name: "simple-mutating-webhook.avabodha.in"
+webhooks:
+ - name: "simple-mutating-webhook.avabodha.in"
+   sideEffects: None
+   admissionReviewVersions: ["v1"]
+   namespaceSelector: {}
+   rules:
+     - apiGroups: [""]
+       apiVersions: ["v1"]
+       operations: ["CREATE"]
+       resources: ["pods"]
+       scope: "*"
+   clientConfig:
+     service:
+       namespace: default
+       name: mutating-webhook
+       path: /mutate--v1-pod
+       port: 443
+     caBundle:
+      # `caBundle` is a PEM encoded CA bundle which will be used to validate the
+      # webhook's server certificate. If unspecified, system trust roots on the
+      # apiserver are used.
+      |
+      LS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCk1JSUQ0akNDQXNxZ0F3SUJBZ0lVYzNvRjRUOXVTOStT
+      MGpaSDZIYytsUGFOcVNvd0RRWUpLb1pJaHZjTkFRRUwKQlFBd2JERUxNQWtHQTFVRUJoTUNTVTR4RkRB
+      U0JnTlZCQWdNQzAxaGFHRnlZWE5vZEhKaE1ROHdEUVlEVlFRSApEQVpUWVc1bmJHa3hEakFNQmdOVkJB
+      b01CVU5wYzJOdk1Rc3dDUVlEVlFRTERBSkpWREVaTUJjR0ExVUVBd3dRCmJYVjBZWFJwYm1jdGQyVmlh
+      Rzl2YXpBZUZ3MHlOakEzTWpVeE1EQTVOREZhRncweU56QTNNalV4TURBNU5ERmEKTUd3eEN6QUpCZ05W
+      QkFZVEFrbE9NUlF3RWdZRFZRUUlEQXROWVdoaGNtRnphSFJ5WVRFUE1BMEdBMVVFQnd3RwpVMkZ1WjJ4
+      cE1RNHdEQVlEVlFRS0RBVkRhWE5qYnpFTE1Ba0dBMVVFQ3d3Q1NWUXhHVEFYQmdOVkJBTU1FRzExCmRH
+      RjBhVzVuTFhkbFltaHZiMnN3Z2dFaU1BMEdDU3FHU0liM0RRRUJBUVVBQTRJQkR3QXdnZ0VLQW9JQkFR
+      QzQKNWErcVBETjZ3c21lNm4zekM0ZkJBYmhZWXJISDNaLytzOEYrdlcwRGczTkQ1djVudFFXOVRrZkc3
+      cElXUXR1Vgp1WllnTWtQNlYxTTdUWkJTQ3lxOSs0Y1ZETmxyQmEyUEtzNGV6WlM4SzBjWlowNkc3azJV
+      UmJicUlLZmlkL0V1CldIV2o5T24waFpBUWJLdXhIdFNSenFYbjh1bWR2Q3Q2V2d0SXZOWmFuY0hJUXpD
+      K3liWUY3RUpvQ1AwRDBCdk0KSFJJWHpzOUdSMDl0Rmp4QkYvdkU4a3hrak5QVE5GRWRKenBUa2JlUW5N
+      QnQ0K2xxRFErY1NubGRmRklPTjZZUwprRDNsdDFibisrNUc2OGtaMHJYcTFXY2NaWU0zUDRkY1Bic1Fr
+      MmpyVFBkOFFYdzR6RUlUSHhpa0UzNDdERGJzCmVpR0sxa0gyVlI4Q0JMbEdPaDBUQWdNQkFBR2pmREI2
+      TUIwR0ExVWREZ1FXQkJTYU42M1dWazViMHVTd2U2MFgKKzlWQzNuMU5kVEFmQmdOVkhTTUVHREFXZ0JT
+      YU42M1dWazViMHVTd2U2MFgrOVZDM24xTmRUQVBCZ05WSFJNQgpBZjhFQlRBREFRSC9NQ2NHQTFVZEVR
+      UWdNQjZDSEcxMWRHRjBhVzVuTFhkbFltaHZiMnN1WkdWbVlYVnNkQzV6CmRtTXdEUVlKS29aSWh2Y05B
+      UUVMQlFBRGdnRUJBQ1U1c3dWUkpzeXdVWitBbzlqdk1YMWgrV3M4ZFkwa0xPVWwKNDRwSUJSamVHdHZp
+      d2E0emtqRWZaOU5ML0tGQnE1TzRGTHlwSTNFd2ZHOGo5L0J1YmRzTFR4ZDcvMU1icWZuMwpOMlo1bUpC
+      bFZqZ1duL3g0ZmV0WXJ1dkJlUy8rWVo1cVA0UHZRYWNXRnQrN1d3ek1BM0FGb0t3dlh4ZkdTTitpCi9W
+      UHh6NXVZNXdINUtIT0h0UHVrQTVSbDhoejZHTDhVbzJXTENlWEVuN1ZXSmJlU0p5WUhtVnhVaVRWcVIy
+      WUQKN29STlhXNkFOYXE3T2FPTmV4RjB1K3psUTg2QkZQTmRnOW9OOFFBTEkzTWNiYkQxWHRleEp1Tmds
+      ZlVaR0l2eAo5bVVzSjQvNS9CYlpUMUh5cWhsbWkrbXdGdXZ6Tko3dllscm5WOU5UcHM4cG9uSjRIUEk9
+      Ci0tLS0tRU5EIENFUlRJRklDQVRFLS0tLS0K

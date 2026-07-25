@@ -42,13 +42,13 @@ func ServeValidatePods(w http.ResponseWriter, r *http.Request) {
 			UID:     t.Request.UID,
 			Allowed: true,
 			Result: &metav1.Status{
-				Status: "Success",
+				Status: metav1.StatusSuccess,
 			},
 		},
 	}
 	if p.Labels["owner"] != "PSKP-95" {
 		res.Response.Allowed = false
-		res.Response.Result.Status = "Failure"
+		res.Response.Result.Status = metav1.StatusFailure
 		res.Response.Result.Message = "label owner with value PSKP-95 not exists."
 
 		log.Println("owner label is absent.")

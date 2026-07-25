@@ -1,4 +1,4 @@
-# Simple Validating Webhook
+# Simple Mutating Webhook
 
 ## Create Certs
 

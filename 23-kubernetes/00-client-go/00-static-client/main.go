@@ -2,8 +2,10 @@ package main
 
 import (
 	"context"
-	"flag"
 	"fmt"
+	"log"
+	"os"
+	"strings"
 
 	apiv1 "k8s.io/api/core/v1"
 	v1 "k8s.io/apimachinery/pkg/apis/meta/v1"
@@ -13,19 +15,24 @@ import (
 )
 
 func main() {
-	kubeconfig := flag.String("kubeconfig", "C:/Users/wv3cxq/.kube/config", "location to kubeconfig file")
+	kubeconfig := strings.TrimSpace(os.Getenv("KUBECONFIG"))
+	var kconfig *rest.Config = nil
 
-	config, err := clientcmd.BuildConfigFromFlags("", *kubeconfig)
-	if err != nil {
-		fmt.Printf("Error while reading kubeconfig, %s. Will try for incluster.", err.Error())
-
-		config, err = rest.InClusterConfig()
+	if kubeconfig != "" {
+		config, err := clientcmd.BuildConfigFromFlags("", kubeconfig)
+		if err != nil {
+			log.Printf("Error while reading kubeconfig, %s", err.Error())
+		}
+		kconfig = config
+	} else {
+		config, err := rest.InClusterConfig()
 		if err != nil {
 			panic(err.Error())
 		}
+		kconfig = config
 	}
 
-	client, err := kubernetes.NewForConfig(config)
+	client, err := kubernetes.NewForConfig(kconfig)
 	if err != nil {
 		panic(err.Error())
 	}
@@ -51,7 +58,7 @@ func ListAllPodsFromNamespace(client *kubernetes.Clientset, namespace string) {
 	}
 
 	for i, pod := range podList.Items {
-		fmt.Printf("%d: %s, %s\n", i, pod.Name, pod.Status.QOSClass)
+		fmt.Printf("%d: %s, %s\n", i, pod.Name, pod.Status.Phase)
 	}
 }
 
